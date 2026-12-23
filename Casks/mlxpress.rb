@@ -23,7 +23,7 @@ cask "mlxpress" do
       trash:     [
         "~/Library/LaunchAgents/com.local.mlx-lm-server.plist",
         "~/Library/Logs/mlx-lm-server.log",
-        "~/Library/Preferences/local.mlxpress.app.plist",
+        "~/Library/Preferences/org.evoyan.mlxpress.plist",
       ]
 
   caveats <<~EOS
