@@ -65,7 +65,22 @@ jobs:
           DELETED_FORMULAE: ${{ steps.packages-detect.outputs.deleted_formulae }}
 
       - run: |
-          brew test-bot --only-casks \
+          # This personal tap distributes its own app regardless of star count or age.
+          # Keep the canonical repository check for this initial cask submission.
+          set --
+          if [[ "$ADDED_CASKS" == vahe-evoyan/tap/mlxpress && "$TESTING_CASKS" == "$ADDED_CASKS" ]]; then
+            brew info --cask --json=v2 "$ADDED_CASKS" | brew ruby -rjson -e '
+              cask = JSON.parse(STDIN.read).fetch("casks").fetch(0)
+              version = cask.fetch("version")
+              expected = "https://github.com/vahe-evoyan/mlxpress/releases/download/v#{version}/MLXpress-#{version}.zip"
+              abort "Unexpected MLXpress source" unless cask.fetch("url") == expected
+            '
+            curl -fsS --retry 2 https://api.github.com/repos/vahe-evoyan/mlxpress | brew ruby -rjson -e '
+              abort "Expected the upstream repository" unless JSON.parse(STDIN.read).fetch("fork") == false
+            '
+            set -- --except=github_repository
+          fi
+          brew test-bot --only-casks "$@" \
             --testing-casks="$TESTING_CASKS" \
             --added-casks="$ADDED_CASKS"
         if: >-
