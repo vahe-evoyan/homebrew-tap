@@ -1,6 +1,6 @@
 cask "mlxpress" do
-  version "0.3.0"
-  sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+  version "1.0.0"
+  sha256 "3e3c5932a483c94fd79999e0f3010b45aaf6c53f5fc2aa1f835535568f1e7795"
 
   url "https://github.com/vahe-evoyan/mlxpress/releases/download/v#{version}/MLXpress-#{version}.zip"
   name "MLXpress"
