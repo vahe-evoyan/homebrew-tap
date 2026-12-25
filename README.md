@@ -19,7 +19,7 @@ cask "<cask>"
 
 | Name | Kind | What it is |
 |---|---|---|
-| _none yet_ | | |
+| [MLXpress](https://github.com/vahe-evoyan/mlxpress) | Cask | Download, serve and test local MLX models on Apple silicon. |
 
 ## Layout
 
